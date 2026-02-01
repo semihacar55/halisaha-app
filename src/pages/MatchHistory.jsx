@@ -22,7 +22,7 @@ const MatchHistory = () => {
     return (
         <div className="pb-20">
             <div className="flex items-center gap-3 mb-6">
-                <button onClick={() => navigate(-1)} className="text-gray-400 hover:text-white">
+                <button onClick={() => navigate(-1)} className="text-gray-400 hover:text-gray-900 dark:text-gray-100 dark:bg-white/5">
                     <ArrowLeft size={24} />
                 </button>
                 <div>

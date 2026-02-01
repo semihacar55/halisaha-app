@@ -44,7 +44,7 @@ const Leaderboard = () => {
         <div className="pb-32 min-h-screen">
             {/* Header */}
             <div className="p-4 flex items-center gap-3 sticky top-0 glass-panel z-20">
-                <button onClick={() => navigate(-1)} className="p-2 rounded-xl hover:bg-white/10 text-white transition-colors">
+                <button onClick={() => navigate(-1)} className="p-2 rounded-xl hover:bg-white/10 text-gray-900 dark:text-white transition-colors">
                     <ArrowLeft size={24} />
                 </button>
                 <div className="flex-1 text-center pr-10">
@@ -67,8 +67,8 @@ const Leaderboard = () => {
                         key={tab.id}
                         onClick={() => setCategory(tab.id)}
                         className={`px-5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${category === tab.id
-                                ? 'bg-gradient-to-r from-neon-green to-emerald-500 text-black border-transparent shadow-[0_0_15px_rgba(57,255,20,0.3)]'
-                                : 'bg-white/5 border-white/10 text-gray-400 hover:bg-white/10'
+                            ? 'bg-gradient-to-r from-neon-green to-emerald-500 text-black border-transparent shadow-[0_0_15px_rgba(57,255,20,0.3)]'
+                            : 'bg-gray-100 dark:bg-white/5 border-white/10 text-gray-400 hover:bg-white/10'
                             }`}
                     >
                         {tab.label}
@@ -99,7 +99,7 @@ const Leaderboard = () => {
                     return (
                         <div key={player.id} className="flex flex-col items-center">
                             <div className={`relative mb-3 ${rank === 1 ? 'mb-5 scale-110 z-10' : ''}`}>
-                                <div className={`w-20 h-20 rounded-full glass-card border-2 ${borderColor} ${glow} flex items-center justify-center text-2xl font-black text-white overflow-hidden backdrop-blur-xl`}>
+                                <div className={`w-20 h-20 rounded-full glass-card border-2 ${borderColor} ${glow} flex items-center justify-center text-2xl font-black text-gray-900 dark:text-white overflow-hidden backdrop-blur-xl`}>
                                     {player.avatar}
                                 </div>
                                 <div className={`absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-7 h-7 rounded-full bg-dark-bg border-2 ${borderColor} flex items-center justify-center text-xs font-bold ${textColor} shadow-lg`}>
@@ -107,13 +107,13 @@ const Leaderboard = () => {
                                 </div>
                             </div>
                             <div className="text-center mb-2">
-                                <div className="font-bold text-white text-sm truncate w-24 mb-0.5">{player.name}</div>
+                                <div className="font-bold text-gray-900 dark:text-white text-sm truncate w-24 mb-0.5">{player.name}</div>
                                 <div className={`font-black ${textColor} text-lg`}>
                                     {player[category]}
                                 </div>
                             </div>
                             {/* Podium Stand */}
-                            <div className={`w-24 ${height} ${rank === 1 ? 'bg-gradient-to-t from-yellow-900/30 to-yellow-500/10' : 'bg-white/5'} rounded-t-2xl border-t border-r border-l border-white/10 backdrop-blur-md flex items-end justify-center pb-4`}>
+                            <div className={`w-24 ${height} ${rank === 1 ? 'bg-gradient-to-t from-yellow-900/30 to-yellow-500/10' : 'bg-gray-100 dark:bg-white/5'} rounded-t-2xl border-t border-r border-l border-white/10 backdrop-blur-md flex items-end justify-center pb-4`}>
                                 <span className={`text-4xl font-black opacity-10 ${textColor}`}>{rank}</span>
                             </div>
                         </div>
@@ -126,10 +126,10 @@ const Leaderboard = () => {
                 {rest.map((player, i) => (
                     <div key={player.id} className="glass-card px-4 py-3 flex items-center gap-4 hover:bg-white/10 transition-colors">
                         <div className="font-bold text-gray-500 w-6 text-center text-sm">{i + 4}</div>
-                        <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 font-bold">
+                        <div className="w-12 h-12 rounded-full bg-gray-100 dark:bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 font-bold">
                             {player.avatar}
                         </div>
-                        <div className="flex-1 font-bold text-white tracking-wide">{player.name}</div>
+                        <div className="flex-1 font-bold text-gray-900 dark:text-white tracking-wide">{player.name}</div>
                         <div className="font-black text-neon-green text-xl drop-shadow-[0_0_5px_rgba(57,255,20,0.5)]">{player[category]}</div>
                     </div>
                 ))}
@@ -144,9 +144,9 @@ const Leaderboard = () => {
                     </div>
                     <div className="flex-1">
                         <div className="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Senin Sıralaman</div>
-                        <div className="font-bold text-white">{currentUser.name}</div>
+                        <div className="font-bold text-gray-900 dark:text-white">{currentUser.name}</div>
                     </div>
-                    <div className="font-black text-white text-2xl">{currentUser[category]}</div>
+                    <div className="font-black text-gray-900 dark:text-white text-2xl">{currentUser[category]}</div>
                 </div>
             )}
         </div>

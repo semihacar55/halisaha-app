@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { toast } from 'sonner';
-import VariableFontHoverByRandomLetter from '../components/ui/variable-font-hover-by-random-letter';
+import Logo from '../components/Logo';
 import { TURKEY_CITIES, POSITIONS } from '../constants/locations';
 
 const Login = () => {
@@ -81,17 +81,15 @@ const Login = () => {
             </div>
 
             <div className="w-full max-w-md z-10">
-                <div className="text-center mb-10">
-                    <VariableFontHoverByRandomLetter
-                        label="MAÇ BUL"
-                        className="text-6xl font-black text-white italic tracking-tighter cursor-default block mb-2"
-                        toFontVariationSettings="'wght' 900, 'slnt' 0"
-                    />
-                    <p className="text-gray-400 font-bold">Sahalar seni bekliyor.</p>
+                <div className="text-center mb-10 flex flex-col items-center">
+                    <div className="scale-150 mb-4">
+                        <Logo />
+                    </div>
+                    <p className="text-gray-400 font-bold mt-2">Sahalar seni bekliyor.</p>
                 </div>
 
-                <div className="glass-card p-8 border border-white/10 shadow-2xl">
-                    <h2 className="text-2xl font-black text-white mb-6 text-center">
+                <div className="glass-card p-8 border borderbg-gray-100 dark:bg-white/510 shadow-2xl">
+                    <h2 className="text-2xl font-black text-gray-900 dark:text-white mb-6 text-center">
                         {isLogin ? 'Giriş Yap' : 'Hesap Oluştur'}
                     </h2>
 

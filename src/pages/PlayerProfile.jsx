@@ -10,12 +10,14 @@ import { supabase } from '../lib/supabase';
 import ProfileHeader from '../components/profile/ProfileHeader';
 import ProfileStats from '../components/profile/ProfileStats';
 import ProfileForm from '../components/profile/ProfileForm';
+import { useTheme } from '../context/ThemeContext';
 
 const PlayerProfile = () => {
     const navigate = useNavigate();
     const fileInputRef = useRef(null);
     const { user: authUser } = useAuth();
     const queryClient = useQueryClient();
+    const { theme, toggleTheme } = useTheme();
 
     // -- State (Local UI only) --
     const [isProfileEditing, setIsProfileEditing] = useState(false);
@@ -200,21 +202,21 @@ const PlayerProfile = () => {
             {isSettingsOpen && (
                 <div className="fixed inset-0 z-[100] flex justify-end">
                     <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={closeSettings}></div>
-                    <div className="relative w-full max-w-sm bg-[#09090b] h-full shadow-2xl border-l border-white/10 animate-slide-in-right flex flex-col">
+                    <div className="relative w-full max-w-sm bg-white dark:bg-[#09090b] h-full shadow-2xl border-l border-gray-200 dark:border-black/10 dark:border-white/10 animate-slide-in-right flex flex-col">
 
                         {/* Panel Header */}
-                        <div className="p-5 border-b border-white/10 flex items-center gap-3">
+                        <div className="p-5 border-b border-black/10 dark:border-white/10 flex items-center gap-3">
                             {activeSettingsTab !== 'menu' && (
                                 <button onClick={() => setActiveSettingsTab('menu')} className="p-2 hover:bg-white/10 rounded-full transition-colors">
                                     <ChevronLeft size={20} />
                                 </button>
                             )}
-                            <h2 className="text-xl font-black text-white">
+                            <h2 className="text-xl font-black text-gray-900 dark:text-gray-900 dark:text-white">
                                 {activeSettingsTab === 'menu' && 'Ayarlar'}
                                 {activeSettingsTab === 'account' && 'Hesap'}
                                 {activeSettingsTab === 'notifications' && 'Bildirimler'}
                             </h2>
-                            <button onClick={closeSettings} className="ml-auto p-2 hover:bg-white/10 rounded-full transition-colors">
+                            <button onClick={closeSettings} className="ml-auto p-2 hover:bg-black/10 dark:hover:bg-white/10 rounded-full transition-colors text-gray-500 dark:text-gray-400">
                                 <X size={20} />
                             </button>
                         </div>
@@ -230,16 +232,17 @@ const PlayerProfile = () => {
                                             <div className="p-2 bg-blue-500/20 text-blue-400 rounded-lg"><UserIcon size={20} /></div>
                                             <span className="font-bold text-gray-200">Hesap Ayarları</span>
                                         </div>
-                                        <ChevronRight size={18} className="text-gray-500 group-hover:text-white" />
+                                        <ChevronRight size={18} className="text-gray-500 group-hover:text-gray-900 dark:text-white" />
                                     </button>
-                                    <button onClick={() => setActiveSettingsTab('notifications')} className="w-full glass-card p-4 flex items-center justify-between hover:border-neon-green/50 transition-all group">
+                                    <button onClick={() => setActiveSettingsTab('notifications')} className="w-full glass-card p-4 flex items-center justify-between hover:border-black/20 dark:hover:border-neon-green/50 transition-all group">
                                         <div className="flex items-center gap-3">
-                                            <div className="p-2 bg-purple-500/20 text-purple-400 rounded-lg"><Bell size={20} /></div>
-                                            <span className="font-bold text-gray-200">Bildirimler</span>
+                                            <div className="p-2 bg-purple-500/10 text-purple-500 rounded-lg"><Bell size={20} /></div>
+                                            <span className="font-bold text-gray-800 dark:text-gray-200">Bildirimler</span>
                                         </div>
-                                        <ChevronRight size={18} className="text-gray-500 group-hover:text-white" />
+                                        <ChevronRight size={18} className="text-gray-400 group-hover:text-gray-600 dark:text-gray-500 dark:group-hover:text-gray-900 dark:text-white" />
                                     </button>
-                                    <div className="h-px bg-white/10 my-4"></div>
+
+                                    <div className="h-px bg-gray-200 dark:bg-white/10 my-4"></div>
                                     <button
                                         onClick={async () => {
                                             try {
@@ -266,7 +269,7 @@ const PlayerProfile = () => {
                                         <label className="text-xs font-bold text-gray-500 uppercase">E-posta</label>
                                         <div className="relative">
                                             <Mail size={18} className="absolute left-3 top-3 text-gray-400" />
-                                            <input type="email" value="semih@example.com" disabled className="bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 w-full text-gray-400 cursor-not-allowed" />
+                                            <input type="email" value="semih@example.com" disabled className="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl pl-10 pr-4 py-2.5 w-full text-gray-400 cursor-not-allowed" />
                                         </div>
                                     </div>
                                     <div className="space-y-1">
@@ -296,7 +299,7 @@ const PlayerProfile = () => {
                                         <div className="flex items-center gap-3">
                                             <Clock size={20} className="text-neon-green" />
                                             <div>
-                                                <div className="font-bold text-white">Maç Hatırlatıcıları</div>
+                                                <div className="font-bold text-gray-900 dark:text-white">Maç Hatırlatıcıları</div>
                                                 <div className="text-xs text-gray-500">Maçtan 1 saat önce bildirim al</div>
                                             </div>
                                         </div>
@@ -312,7 +315,7 @@ const PlayerProfile = () => {
                                         <div className="flex items-center gap-3">
                                             <Mail size={20} className="text-blue-400" />
                                             <div>
-                                                <div className="font-bold text-white">Yeni Mesajlar</div>
+                                                <div className="font-bold text-gray-900 dark:text-white">Yeni Mesajlar</div>
                                                 <div className="text-xs text-gray-500">Mesaj geldiğinde bildirim al</div>
                                             </div>
                                         </div>
@@ -337,14 +340,14 @@ const PlayerProfile = () => {
             <div className="flex justify-between items-center mb-6">
                 <VariableFontHoverByRandomLetter
                     label="Profil"
-                    className="text-4xl font-black text-white"
+                    className="text-4xl font-black text-gray-900 dark:text-white"
                     toFontVariationSettings="'wght' 900, 'slnt' 0"
                 />
                 <div className="flex items-center gap-3">
                     <NotificationButton />
                     <button
                         onClick={() => openSettings('menu')}
-                        className="bg-white/5 border border-white/10 p-3 rounded-2xl text-gray-400 hover:text-white transition-colors hover:shadow-glow active:scale-95"
+                        className="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 p-3 rounded-2xl text-gray-400 hover:text-gray-900 dark:text-white transition-colors hover:shadow-glow active:scale-95"
                     >
                         <Settings size={22} />
                     </button>
@@ -371,7 +374,7 @@ const PlayerProfile = () => {
                     <div className="flex flex-col items-center pb-6">
                         <button
                             onClick={handleProfileEditToggle}
-                            className="bg-white/5 border border-white/10 text-gray-300 text-xs font-bold px-4 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors flex items-center gap-2 mx-auto mb-6"
+                            className="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-gray-300 text-xs font-bold px-4 py-2 rounded-full hover:bg-white/10 hover:text-gray-900 dark:text-white transition-colors flex items-center gap-2 mx-auto mb-6"
                         >
                             <Edit2 size={12} />
                             Profili Düzenle
@@ -391,10 +394,10 @@ const PlayerProfile = () => {
                 className="glass-card w-full p-4 flex items-center justify-between mb-6 hover:border-neon-green/50 hover:shadow-glow transition-all group"
             >
                 <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
-                        <Clock className="text-gray-400 group-hover:text-white" size={20} />
+                    <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center">
+                        <Clock className="text-gray-400 group-hover:text-gray-900 dark:text-white" size={20} />
                     </div>
-                    <span className="font-bold text-white text-lg">Maç Geçmişim</span>
+                    <span className="font-bold text-gray-900 dark:text-white text-lg">Maç Geçmişim</span>
                 </div>
                 <ChevronRight className="text-gray-600 group-hover:text-neon-green group-hover:translate-x-1 transition-all" />
             </button>
@@ -404,10 +407,10 @@ const PlayerProfile = () => {
                 <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-3">
                         <Activity className="text-neon-green" size={24} />
-                        <h3 className="font-black text-xl text-white">Yetenek Kartı</h3>
+                        <h3 className="font-black text-xl text-gray-900 dark:text-white">Yetenek Kartı</h3>
                     </div>
                     {!isSkillEditing ? (
-                        <button onClick={handleSkillEditToggle} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-xl transition-colors">
+                        <button onClick={handleSkillEditToggle} className="p-2 text-gray-400 hover:text-gray-900 dark:text-white hover:bg-white/10 rounded-xl transition-colors">
                             <Edit2 size={20} />
                         </button>
                     ) : (
@@ -423,7 +426,7 @@ const PlayerProfile = () => {
                         <div key={skill.name}>
                             <div className="flex justify-between text-xs mb-2 px-1">
                                 <span className="text-gray-400 font-bold uppercase tracking-wider">{skill.name}</span>
-                                <span className="font-bold text-white text-sm">{skill.value}</span>
+                                <span className="font-bold text-gray-900 dark:text-white text-sm">{skill.value}</span>
                             </div>
                             {isSkillEditing ? (
                                 <input

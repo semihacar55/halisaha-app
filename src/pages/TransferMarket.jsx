@@ -112,12 +112,12 @@ const TransferMarket = () => {
                 <div>
                     <VariableFontHoverByRandomLetter
                         label="Transfer Pazarı"
-                        className="text-3xl font-bold text-white block mb-1"
+                        className="text-3xl font-bold text-gray-900 dark:text-white block mb-1"
                         toFontVariationSettings="'wght' 900, 'slnt' 0"
                     />
-                    <p className="text-gray-400 text-sm font-medium">Takımına yeni yetenekler kat</p>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm font-medium">Takımına yeni yetenekler kat</p>
                 </div>
-                <div className="bg-white/5 border border-white/10 rounded-2xl p-1 backdrop-blur-md">
+                <div className="bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-1 backdrop-blur-md">
                     <NotificationButton />
                 </div>
             </div>
@@ -135,7 +135,7 @@ const TransferMarket = () => {
                 </div>
                 <button
                     onClick={() => setIsFilterModalOpen(true)}
-                    className={`bg-white/5 border border-white/10 p-3.5 rounded-2xl transition-all ${Object.values(activeFilters).some(v => v !== '' && v !== 0) ? 'text-neon-green shadow-glow' : 'text-gray-400 hover:bg-white/10'}`}
+                    className={`bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 p-3.5 rounded-2xl transition-all ${Object.values(activeFilters).some(v => v !== '' && v !== 0) ? 'text-neon-green shadow-glow' : 'text-gray-600 dark:text-gray-400 hover:bg-white/10'}`}
                 >
                     <Filter size={20} />
                 </button>
@@ -154,26 +154,26 @@ const TransferMarket = () => {
                             onClick={() => navigate(`/player/${player.id}`)}
                             className="glass-card p-4 flex flex-col items-center text-center relative group hover:border-neon-green/30 transition-all cursor-pointer"
                         >
-                            <div className="w-16 h-16 rounded-full overflow-hidden bg-gradient-to-br from-gray-700 to-gray-900 border-2 border-white/10 flex items-center justify-center mb-3 shadow-lg group-hover:scale-110 transition-transform">
+                            <div className="w-16 h-16 rounded-full overflow-hidden bg-gradient-to-br from-gray-700 to-gray-900 border-2 border-gray-200 dark:border-white/10 flex items-center justify-center mb-3 shadow-lg group-hover:scale-110 transition-transform">
                                 {player.avatar_url ? (
                                     <img src={player.avatar_url} alt={player.full_name} className="w-full h-full object-cover" />
                                 ) : (
-                                    <User size={32} className="text-gray-400 group-hover:text-white" />
+                                    <User size={32} className="text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:text-white" />
                                 )}
                             </div>
-                            <h3 className="font-black text-white mb-1">{player.full_name}</h3>
+                            <h3 className="font-black text-gray-900 dark:text-white mb-1">{player.full_name}</h3>
                             <div className="text-[10px] font-bold text-neon-green uppercase tracking-widest mb-2 opacity-80">{player.position || 'Mevki Yok'}</div>
 
                             {/* Age and Location Info */}
                             <div className="flex flex-wrap items-center justify-center gap-1.5 mb-2">
                                 {player.age && (
-                                    <div className="flex items-center gap-0.5 bg-white/5 px-2 py-0.5 rounded-full text-[9px] text-gray-400">
+                                    <div className="flex items-center gap-0.5 bg-gray-100 dark:bg-white/5 px-2 py-0.5 rounded-full text-[9px] text-gray-600 dark:text-gray-400">
                                         <Clock size={10} />
                                         <span>{player.age}</span>
                                     </div>
                                 )}
                                 {(player.city || player.district) && (
-                                    <div className="flex items-center gap-0.5 bg-white/5 px-2 py-0.5 rounded-full text-[9px] text-gray-400">
+                                    <div className="flex items-center gap-0.5 bg-gray-100 dark:bg-white/5 px-2 py-0.5 rounded-full text-[9px] text-gray-600 dark:text-gray-400">
                                         <MapPin size={10} />
                                         <span className="truncate max-w-[80px]">
                                             {player.district || player.city}
@@ -184,13 +184,13 @@ const TransferMarket = () => {
 
                             <div className="flex items-center gap-1 bg-black/40 px-2 py-1 rounded-lg mb-3">
                                 <Star size={12} className="text-yellow-400 fill-yellow-400" />
-                                <span className="text-xs font-bold text-white">{player.stats?.rating || '0.0'}</span>
+                                <span className="text-xs font-bold text-gray-900 dark:text-white">{player.stats?.rating || '0.0'}</span>
                             </div>
 
                             <p className="text-[10px] text-gray-500 mb-4 line-clamp-2 min-h-[2.5em]">{player.bio || 'Kısa biyografi bulunmuyor.'}</p>
 
                             {getInviteStatus(player.id) ? (
-                                <div className="bg-white/5 border border-white/5 w-full py-2 rounded-xl text-[10px] font-black text-gray-500 flex items-center justify-center gap-1 cursor-default uppercase">
+                                <div className="bg-gray-100 dark:bg-white/5 border border-white/5 w-full py-2 rounded-xl text-[10px] font-black text-gray-500 flex items-center justify-center gap-1 cursor-default uppercase">
                                     {getInviteStatus(player.id) === 'pending' ? '⏳ İSTEK GÖNDERİLDİ' : (getInviteStatus(player.id) === 'accepted' ? '✅ TAKIMDA' : '❌ REDDEDİLDİ')}
                                 </div>
                             ) : (
@@ -199,7 +199,7 @@ const TransferMarket = () => {
                                         e.stopPropagation();
                                         handleInvite(player.id, player.full_name);
                                     }}
-                                    className="bg-white/5 hover:bg-neon-green hover:text-black hover:shadow-glow border border-white/10 w-full py-2 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1"
+                                    className="bg-gray-100 dark:bg-white/5 hover:bg-neon-green hover:text-black hover:shadow-glow border border-gray-200 dark:border-white/10 w-full py-2 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1"
                                 >
                                     <Plus size={14} />
                                     DAVET ET

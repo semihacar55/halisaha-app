@@ -13,6 +13,7 @@ export const AuthProvider = ({ children }) => {
             const { data: { session } } = await supabase.auth.getSession();
             if (session) {
                 setUser(session.user);
+                updatePresence(session.user.id);
             }
             setLoading(false);
         };
@@ -22,6 +23,9 @@ export const AuthProvider = ({ children }) => {
         // Listen for auth state changes
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
             setUser(session?.user ?? null);
+            if (session?.user) {
+                updatePresence(session.user.id);
+            }
             setLoading(false);
         });
 
@@ -29,6 +33,36 @@ export const AuthProvider = ({ children }) => {
             subscription.unsubscribe();
         };
     }, []);
+
+    // Presence / heartbeat logic
+    useEffect(() => {
+        if (!user) return;
+
+        const updatePresence = async (userId) => {
+            await supabase
+                .from('profiles')
+                .update({ last_seen: new Date().toISOString() })
+                .eq('id', userId);
+        };
+
+        // Update immediately
+        updatePresence(user.id);
+
+        // Update every 5 minutes
+        const interval = setInterval(() => {
+            updatePresence(user.id);
+        }, 5 * 60 * 1000);
+
+        return () => clearInterval(interval);
+    }, [user]);
+
+    const updatePresence = async (userId) => {
+        if (!userId) return;
+        await supabase
+            .from('profiles')
+            .update({ last_seen: new Date().toISOString() })
+            .eq('id', userId);
+    };
 
     const value = {
         signUp: (data) => supabase.auth.signUp(data),

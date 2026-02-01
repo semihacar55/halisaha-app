@@ -4,18 +4,24 @@
 
 :root {
   --neon-green: #39FF14;
-  --dark-bg: #09090b; /* Zinc 950 - Deeper dark */
-  --dark-surface: #18181b; /* Zinc 900 */
+  --bg-color: #09090b;
+  --surface-color: #18181b;
+  --text-color: #ffffff;
+  --muted-text: #9ca3af;
   --border-color: rgba(255, 255, 255, 0.1);
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-neon-green text-black font-black py-3 px-6 rounded-xl transition-all transform hover:scale-[1.02] active:scale-95 hover:shadow-[0_0_20px_rgba(57,255,20,0.4)];
+    @apply bg-neon-green text-black font-black py-3 px-6 rounded-xl transition-all transform hover:scale-[1.02] active:scale-95 shadow-lg shadow-neon-green/20;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
   }
 
   .btn-secondary {
-    @apply bg-white/5 border border-white/10 text-white font-bold py-3 px-6 rounded-xl hover:bg-white/10 transition-all backdrop-blur-sm active:scale-95;
+    @apply bg-white/5 border border-white/10 text-white font-bold py-3 px-6 rounded-xl hover:bg-white/10 transition-all active:scale-95;
   }
 
   .btn-danger {
@@ -23,16 +29,16 @@
   }
 
   .input-field {
-    @apply bg-black/40 border border-white/10 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-neon-green focus:ring-1 focus:ring-neon-green/50 transition-all backdrop-blur-sm placeholder-gray-500 w-full;
+    @apply bg-black/40 border border-white/10 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-neon-green focus:ring-2 focus:ring-neon-green/20 transition-all w-full placeholder:text-gray-600;
   }
 
   /* Modern Glassmorphism Card */
   .glass-card {
-    @apply bg-[#121212]/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-xl;
+    @apply bg-[#121212]/80 backdrop-blur-xl border border-white/10 rounded-2xl;
   }
 
   .glass-panel {
-    @apply bg-black/80 backdrop-blur-2xl border-l border-white/10;
+    @apply bg-black/80 backdrop-blur-2xl border-l border-white/10 shadow-lg;
   }
 
   .toggle-switch {
@@ -41,14 +47,11 @@
 }
 
 body {
-  background-color: var(--dark-bg);
-  color: white;
+  background-color: var(--bg-color);
+  color: var(--text-color);
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
-  /* Premium Mesh Gradient Background */
-  background-image:
-    radial-gradient(circle at 15% 50%, rgba(57, 255, 20, 0.08) 0%, transparent 25%),
-    radial-gradient(circle at 85% 30%, rgba(60, 60, 100, 0.15) 0%, transparent 25%);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -62,8 +65,13 @@ body {
 
 /* Animations */
 @keyframes slide-in-right {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 .animate-slide-in-right {
@@ -71,8 +79,13 @@ body {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .animate-fade-in {

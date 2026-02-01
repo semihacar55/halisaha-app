@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { TURKEY_CITIES, POSITIONS } from '../constants/locations';
 
-const FilterContent = ({ onApply, onClose }) => {
+const FilterContent = ({ matchType, onApply, onClose, initialFilters }) => {
     const [filters, setFilters] = useState({
-        city: '',
-        district: '',
-        date: '',
-        position: '',
-        timeStart: '00:00',
-        timeEnd: '23:59'
+        city: initialFilters?.city || '',
+        district: initialFilters?.district || '',
+        date: initialFilters?.date || '',
+        position: initialFilters?.position || '',
+        timeStart: initialFilters?.timeStart || '00:00',
+        timeEnd: initialFilters?.timeEnd || '23:59',
+        maxPlayers: initialFilters?.maxPlayers || ''
     });
 
     const [availableDistricts, setAvailableDistricts] = useState([]);
@@ -27,98 +28,135 @@ const FilterContent = ({ onApply, onClose }) => {
         onClose();
     };
 
-    return (
-        <div className="space-y-5">
-            {/* Location Section */}
-            <div>
-                <label className="block text-sm text-gray-400 mb-2 font-bold uppercase tracking-wider">Konum</label>
-                <div className="grid grid-cols-2 gap-3">
-                    <select
-                        className="w-full bg-black/50 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-neon-green transition-colors appearance-none text-sm"
-                        value={filters.city}
-                        onChange={(e) => setFilters({ ...filters, city: e.target.value })}
-                    >
-                        <option value="">İl Seçiniz</option>
-                        {Object.keys(TURKEY_CITIES).map(city => (
-                            <option key={city} value={city}>{city}</option>
-                        ))}
-                    </select>
+    const isPlayerSearch = matchType === 'player_search';
 
-                    <select
-                        className="w-full bg-black/50 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-neon-green transition-colors appearance-none text-sm"
-                        value={filters.district}
-                        onChange={(e) => setFilters({ ...filters, district: e.target.value })}
-                        disabled={!filters.city}
-                    >
-                        <option value="">İlçe Seçiniz</option>
-                        {availableDistricts.map(district => (
-                            <option key={district} value={district}>{district}</option>
-                        ))}
-                    </select>
+    return (
+        <div className="space-y-6">
+            {/* Header Info */}
+            <div className="pb-2 border-b border-white/5">
+                <p className="text-[11px] font-black text-neon-green uppercase tracking-[0.2em]">
+                    {isPlayerSearch ? 'Oyuncu Arama Filtreleri' : 'Rakip Arama Filtreleri'}
+                </p>
+            </div>
+
+            {/* Location Section */}
+            <div className="space-y-3">
+                <label className="block text-xs font-black text-gray-400 uppercase tracking-widest">Konum</label>
+                <div className="grid grid-cols-2 gap-3">
+                    <div className="relative">
+                        <select
+                            className="input-field py-3 text-sm appearance-none"
+                            value={filters.city}
+                            onChange={(e) => setFilters({ ...filters, city: e.target.value })}
+                        >
+                            <option value="">İl Seçiniz</option>
+                            {Object.keys(TURKEY_CITIES).map(city => (
+                                <option key={city} value={city}>{city}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="relative">
+                        <select
+                            className="input-field py-3 text-sm appearance-none"
+                            value={filters.district}
+                            onChange={(e) => setFilters({ ...filters, district: e.target.value })}
+                            disabled={!filters.city}
+                        >
+                            <option value="">İlçe Seçiniz</option>
+                            {availableDistricts.map(district => (
+                                <option key={district} value={district}>{district}</option>
+                            ))}
+                        </select>
+                    </div>
                 </div>
             </div>
 
             {/* Date Section */}
-            <div>
-                <label className="block text-sm text-gray-400 mb-2 font-bold uppercase tracking-wider">Tarih</label>
-                <div className="flex gap-2">
-                    {['Bugün', 'Yarın', 'Haftasonu'].map(opt => (
-                        <button
-                            key={opt}
-                            onClick={() => setFilters({ ...filters, date: filters.date === opt ? '' : opt })}
-                            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all border ${filters.date === opt
-                                ? 'bg-neon-green text-black border-neon-green'
-                                : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'
-                                }`}
-                        >
-                            {opt}
-                        </button>
-                    ))}
-                </div>
+            <div className="space-y-3">
+                <label className="block text-xs font-black text-gray-400 uppercase tracking-widest">Tarih Seçimi</label>
+                <input
+                    type="date"
+                    value={filters.date}
+                    onChange={(e) => setFilters({ ...filters, date: e.target.value })}
+                    className="input-field py-3 text-sm"
+                />
             </div>
 
             {/* Time Range Section */}
-            <div>
-                <label className="block text-sm text-gray-400 mb-2 font-bold uppercase tracking-wider">Saat Aralığı</label>
-                <div className="flex items-center gap-2">
-                    <input
-                        type="time"
-                        value={filters.timeStart}
-                        onChange={(e) => setFilters({ ...filters, timeStart: e.target.value })}
-                        className="bg-black/50 border border-white/10 rounded-xl p-2 text-white text-sm w-full focus:border-neon-green outline-none"
-                    />
-                    <span className="text-gray-500">-</span>
-                    <input
-                        type="time"
-                        value={filters.timeEnd}
-                        onChange={(e) => setFilters({ ...filters, timeEnd: e.target.value })}
-                        className="bg-black/50 border border-white/10 rounded-xl p-2 text-white text-sm w-full focus:border-neon-green outline-none"
-                    />
+            <div className="space-y-3">
+                <label className="block text-xs font-black text-gray-400 uppercase tracking-widest">Maç Saati</label>
+                <div className="flex items-center gap-3">
+                    <div className="flex-1">
+                        <input
+                            type="time"
+                            value={filters.timeStart}
+                            onChange={(e) => setFilters({ ...filters, timeStart: e.target.value })}
+                            className="input-field py-3 text-sm text-center"
+                        />
+                    </div>
+                    <span className="text-gray-600 font-black">-</span>
+                    <div className="flex-1">
+                        <input
+                            type="time"
+                            value={filters.timeEnd}
+                            onChange={(e) => setFilters({ ...filters, timeEnd: e.target.value })}
+                            className="input-field py-3 text-sm text-center"
+                        />
+                    </div>
                 </div>
             </div>
 
-            {/* Position Section */}
-            <div>
-                <label className="block text-sm text-gray-400 mb-2 font-bold uppercase tracking-wider">Mevki</label>
-                <div className="grid grid-cols-2 gap-2">
-                    {POSITIONS.map(opt => (
-                        <button
-                            key={opt}
-                            onClick={() => setFilters({ ...filters, position: filters.position === opt ? '' : opt })}
-                            className={`py-2 px-3 rounded-xl text-xs font-bold transition-all border text-center ${filters.position === opt
-                                ? 'bg-neon-green text-black border-neon-green'
-                                : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'
-                                }`}
-                        >
-                            {opt}
-                        </button>
-                    ))}
+            {/* Position Section - ONLY FOR PLAYER SEARCH */}
+            {isPlayerSearch && (
+                <div className="space-y-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <label className="block text-xs font-black text-gray-400 uppercase tracking-widest">İhtiyaç Duyulan Mevki</label>
+                    <div className="grid grid-cols-2 gap-2">
+                        {POSITIONS.map(opt => (
+                            <button
+                                key={opt}
+                                type="button"
+                                onClick={() => setFilters({ ...filters, position: filters.position === opt ? '' : opt })}
+                                className={`py-3 px-3 rounded-xl text-xs font-black transition-all border text-center ${filters.position === opt
+                                    ? 'bg-neon-green text-black border-neon-green'
+                                    : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'
+                                    }`}
+                            >
+                                {opt}
+                            </button>
+                        ))}
+                    </div>
                 </div>
-            </div>
+            )}
+
+            {!isPlayerSearch && (
+                <div className="space-y-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <label className="block text-xs font-black text-gray-400 uppercase tracking-widest">Maç Boyutu (Kişi Sayısı)</label>
+                    <div className="grid grid-cols-3 gap-2">
+                        {[
+                            { label: '5v5', val: 10 },
+                            { label: '6v6', val: 12 },
+                            { label: '7v7', val: 14 }
+                        ].map(opt => (
+                            <button
+                                key={opt.val}
+                                type="button"
+                                onClick={() => setFilters({ ...filters, maxPlayers: filters.maxPlayers === opt.val ? '' : opt.val })}
+                                className={`py-3 px-3 rounded-xl text-xs font-black transition-all border text-center ${filters.maxPlayers === opt.val
+                                    ? 'bg-neon-green text-black border-neon-green'
+                                    : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'
+                                    }`}
+                            >
+                                {opt.label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             <button
                 onClick={handleApply}
-                className="w-full bg-neon-green text-black font-black py-4 rounded-xl mt-4 hover:bg-[#32e010] active:scale-95 transition-all shadow-[0_0_20px_rgba(57,255,20,0.4)]"
+                className="w-full bg-neon-green text-black font-black py-4 rounded-2xl mt-4 hover:shadow-[0_0_30px_rgba(57,255,20,0.4)] active:scale-95 transition-all text-sm tracking-widest"
             >
                 FİLTRELERİ UYGULA
             </button>
